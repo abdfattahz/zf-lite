@@ -1,0 +1,27 @@
+# =========================
+# Agentic AI / Tooling
+# =========================
+.agent/
+.agents/
+.claude/
+.codex/
+.opencode/
+.qoder/
+.openspec/
+AGENTS.md
+skills-lock.json
+
+# Temporary agent outputs / logs
+*.agent.log
+*.agent.tmp
+*.trace
+*.session
+
+# =========================
+# Environment & Secrets
+# =========================
+.env
+.env.*
+*.env
+
+docs/
