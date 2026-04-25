@@ -23,7 +23,7 @@ const STORAGE_KEY = 'tng-adaptive-profile';
 const DECAY_HALFLIFE_MS = 30_000;
 
 const SOURCE_WEIGHTS: Record<UsageSource, number> = {
-  tap_standard: 10,
+  tap_standard: 15,
   tap_lite: 15,
   intent_match: 8,
   search: 8,

@@ -6,6 +6,7 @@ import { mapIntent } from './mapper.js';
 import { generateAssistPlan } from './suggestion.js';
 import { getLogs, getRecommendationStats, logInteraction, logRecommendationFeedback } from './logger.js';
 import { trackUsage, computeScores, getAdaptiveFeatures } from './tracker.js';
+import { agentChat } from './agent.js';
 import featureConfig from '../config/feature-registry.json' with { type: 'json' };
 
 const app = express();
@@ -152,6 +153,23 @@ app.get('/api/profile/:userId', async (req, res) => {
 
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
+app.post('/api/agent/chat', async (req, res) => {
+  const { message, history = [], language = 'en' } = req.body;
+
+  if (!message || typeof message !== 'string' || message.trim().length === 0) {
+    res.status(400).json({ error: 'Message is required' });
+    return;
+  }
+
+  try {
+    const result = await agentChat(message.trim(), Array.isArray(history) ? history : [], language);
+    res.json(result);
+  } catch (error) {
+    console.error('Agent chat error:', error);
+    res.status(500).json({ error: 'Agent chat failed' });
+  }
 });
 
 app.listen(PORT, () => {

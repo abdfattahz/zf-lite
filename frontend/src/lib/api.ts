@@ -107,3 +107,31 @@ export async function getRecommendationStats(): Promise<RecommendationStats> {
   if (!res.ok) throw new Error('Stats fetch failed');
   return res.json();
 }
+
+export interface AgentAction {
+  type: 'navigate' | 'action' | 'info';
+  tool: string;
+  params: Record<string, unknown>;
+  result: Record<string, unknown>;
+  requiresConfirmation?: boolean;
+}
+
+export interface AgentMessage {
+  role: 'user' | 'assistant';
+  content: string;
+}
+
+export interface AgentChatResponse {
+  reply: string;
+  actions: AgentAction[];
+}
+
+export async function agentChat(message: string, history: AgentMessage[], language: string): Promise<AgentChatResponse> {
+  const res = await fetch(`${API_BASE}/api/agent/chat`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message, history, language, userId: 'demo-user' }),
+  });
+  if (!res.ok) throw new Error('Agent chat failed');
+  return res.json();
+}

@@ -9,7 +9,7 @@ export default function App() {
   const [view, setView] = useState<AppView>('standard');
 
   return (
-    <div className="min-h-screen bg-background text-on-background">
+    <div className="min-h-screen bg-background text-on-background overflow-x-hidden">
       {view === 'standard' && (
         <StandardMode onToggleMode={() => setView('lite')} />
       )}

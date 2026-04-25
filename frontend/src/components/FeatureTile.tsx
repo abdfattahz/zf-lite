@@ -10,10 +10,12 @@ interface FeatureTileProps {
   onTap: (featureId: string) => void;
 }
 
+const UNIFORM = { minH: 'h-[150px]', iconSize: '48px', textSize: 'text-[18px] leading-[22px]', iconBox: 'w-14 h-14', gap: 'gap-3' };
+
 const SIZE_CONFIG = {
-  large: { minH: 'min-h-[180px]', iconSize: '64px', textSize: 'text-[28px] leading-[36px]', iconBox: 'w-20 h-20', gap: 'gap-5' },
-  medium: { minH: 'min-h-[140px]', iconSize: '48px', textSize: 'text-[22px] leading-[28px]', iconBox: 'w-16 h-16', gap: 'gap-4' },
-  small: { minH: 'min-h-[120px]', iconSize: '40px', textSize: 'text-[18px] leading-[24px]', iconBox: 'w-14 h-14', gap: 'gap-3' },
+  large: UNIFORM,
+  medium: UNIFORM,
+  small: UNIFORM,
 };
 
 export default function FeatureTile({ feature, size, language, isNew, isHighlighted, onTap }: FeatureTileProps) {

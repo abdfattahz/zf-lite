@@ -12,6 +12,7 @@ export interface FeatureDef {
 }
 
 export const FEATURE_REGISTRY: FeatureDef[] = [
+  { id: 'apply', label: 'Apply', labelBm: 'Permohonan', icon: 'assignment', iconFill: false, colorClass: 'bg-blue-50', textColorClass: 'text-primary', basePriority: 0, category: 'services' },
   { id: 'transfer', label: 'Transfer', labelBm: 'Pindahan', icon: 'send', iconFill: true, colorClass: 'bg-blue-50', textColorClass: 'text-primary', basePriority: 100, category: 'core' },
   { id: 'cashflow', label: 'Cash flow', labelBm: 'Aliran Wang', icon: 'pie_chart', iconFill: false, colorClass: 'bg-blue-50', textColorClass: 'text-primary', basePriority: 100, category: 'core' },
   { id: 'pay', label: 'Pay', labelBm: 'Bayar', icon: 'qr_code_scanner', iconFill: false, colorClass: 'bg-blue-50', textColorClass: 'text-primary', basePriority: 50, category: 'payments' },
@@ -28,7 +29,7 @@ export const FEATURE_REGISTRY: FeatureDef[] = [
 
 export const MAX_LITE_FEATURES = 6;
 export const MIN_LITE_FEATURES = 2;
-export const PROMOTION_THRESHOLD = 20;
+export const PROMOTION_THRESHOLD = 10;
 
 export function getFeatureById(id: string): FeatureDef | undefined {
   return FEATURE_REGISTRY.find(f => f.id === id);

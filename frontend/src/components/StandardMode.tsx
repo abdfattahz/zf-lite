@@ -128,9 +128,9 @@ export default function StandardMode({ onToggleMode }: StandardModeProps) {
       <div className="fixed bottom-28 right-6 z-50">
         <button
           onClick={onToggleMode}
-          className="relative w-[72px] h-[72px] rounded-full shadow-2xl flex items-center justify-center active:scale-95 transition-transform overflow-hidden bg-secondary-container"
+          className="relative w-[72px] h-[72px] rounded-full shadow-2xl flex items-center justify-center active:scale-95 transition-transform overflow-hidden bg-secondary-container border-2 border-black"
         >
-          <span className="font-black text-4xl tracking-tighter text-black">L</span>
+          <span className="material-symbols-outlined text-[36px] text-black" style={{ fontVariationSettings: "'FILL' 1" }}>eco</span>
         </button>
       </div>
 

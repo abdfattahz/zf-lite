@@ -26,7 +26,7 @@ export default function LiteMode({ onToggleMode }: LiteModeProps) {
             onClick={onToggleMode}
             className="w-[60px] h-[60px] flex items-center justify-center rounded-full bg-secondary-container border-2 border-on-secondary-container shadow-md active:scale-95 transition-transform"
           >
-            <span className="font-black text-2xl text-on-secondary-container">L</span>
+            <span className="material-symbols-outlined text-[24px] text-on-secondary-container" style={{ fontVariationSettings: "'FILL' 1" }}>eco</span>
           </button>
           <button className="p-2 text-[#0055B8] active:bg-blue-50 active:scale-95 transition-transform duration-150 rounded-full hidden sm:block">
             <span className="material-symbols-outlined text-3xl">radio_button_checked</span>

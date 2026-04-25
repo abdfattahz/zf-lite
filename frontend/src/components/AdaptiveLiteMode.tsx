@@ -4,6 +4,7 @@ import FeatureTile from './FeatureTile';
 import SmartSearchBar from './SmartSearchBar';
 import InlineSuggestion from './InlineSuggestion';
 import AiAssistCard from './AiAssistCard';
+import AgentChat from './AgentChat';
 import { recordUsage, getAdaptiveFeatures } from '../lib/adaptiveEngine';
 import { type FeatureDef } from '../lib/featureRegistry';
 import { sendRecommendationFeedback, suggest, trackUsage as apiTrack, type AssistPlan } from '../lib/api';
@@ -21,7 +22,10 @@ export default function AdaptiveLiteMode({ onToggleMode, onOpenDashboard }: Adap
   const [newFeatureIds, setNewFeatureIds] = useState<Set<string>>(new Set());
   const [currentAssist, setCurrentAssist] = useState<{ plan: AssistPlan; suggestId: string } | null>(null);
   const [highlightedFeatureId, setHighlightedFeatureId] = useState<string | null>(null);
-  const prevFeatureIdsRef = useRef<string[]>(features.map(f => f.id));
+  const [isChatOpen, setIsChatOpen] = useState(false);
+  const prevFeatureIdsRef = useRef<string[]>(
+    features.filter(f => f.basePriority >= 100).map(f => f.id)
+  );
 
   const refreshFeatures = useCallback(() => {
     const updated = getAdaptiveFeatures();
@@ -54,7 +58,9 @@ export default function AdaptiveLiteMode({ onToggleMode, onOpenDashboard }: Adap
   }, [language]);
 
   useEffect(() => {
-    const interval = setInterval(refreshFeatures, 2000);
+    // Refresh immediately on mount so features promoted in standard mode show instantly
+    refreshFeatures();
+    const interval = setInterval(refreshFeatures, 1000);
     return () => clearInterval(interval);
   }, [refreshFeatures]);
 
@@ -88,6 +94,14 @@ export default function AdaptiveLiteMode({ onToggleMode, onOpenDashboard }: Adap
     apiTrack(featureId, 'intent_match');
     setCurrentAssist(null);
     setHighlightedFeatureId(null);
+    refreshFeatures();
+  }
+
+  function handleAgentNavigate(featureId: string) {
+    setHighlightedFeatureId(featureId);
+    clearHighlightLater();
+    recordUsage(featureId, 'intent_match');
+    apiTrack(featureId, 'intent_match');
     refreshFeatures();
   }
 
@@ -136,7 +150,7 @@ export default function AdaptiveLiteMode({ onToggleMode, onOpenDashboard }: Adap
   };
 
   return (
-    <div className="bg-surface font-sans text-on-background min-h-screen flex flex-col pb-32">
+    <div className="bg-surface font-sans text-on-background min-h-screen flex flex-col pb-32 overflow-x-hidden max-w-screen">
       {/* Header */}
       <header className="bg-white flex justify-between items-center w-full px-6 py-4 border-b-2 border-slate-200">
         <div className="flex items-center gap-4">
@@ -165,7 +179,7 @@ export default function AdaptiveLiteMode({ onToggleMode, onOpenDashboard }: Adap
             onClick={onToggleMode}
             className="w-[52px] h-[52px] flex items-center justify-center rounded-full bg-secondary-container border-2 border-on-secondary-container shadow-md active:scale-95 transition-transform"
           >
-            <span className="font-black text-xl text-on-secondary-container">L</span>
+            <span className="material-symbols-outlined text-[24px] text-on-secondary-container" style={{ fontVariationSettings: "'FILL' 1" }}>eco</span>
           </button>
         </div>
       </header>
@@ -194,7 +208,7 @@ export default function AdaptiveLiteMode({ onToggleMode, onOpenDashboard }: Adap
         {extraFeatures.length > 0 && (
           <motion.section
             layout
-            className={`grid gap-4 ${extraFeatures.length === 1 ? 'grid-cols-1' : extraFeatures.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}
+            className="grid grid-cols-2 gap-4"
           >
             <AnimatePresence>
               {extraFeatures.map((f, i) => (
@@ -236,14 +250,36 @@ export default function AdaptiveLiteMode({ onToggleMode, onOpenDashboard }: Adap
         </AnimatePresence>
       </main>
 
-      {/* Smart Search Bar */}
+      {/* Floating AI Assistant Button + Smart Search Bar */}
       <div className="fixed bottom-[100px] left-0 right-0 z-40">
+        <div className="relative mx-6">
+          {/* Floating bot button – sits above-right of the search bar */}
+          <button
+            onClick={() => setIsChatOpen(true)}
+            className="absolute -top-16 right-0 w-[52px] h-[52px] rounded-full bg-primary text-white flex items-center justify-center shadow-lg active:scale-90 transition-all duration-200 z-50"
+            aria-label={language === 'bm' ? 'Bantuan AI' : 'AI Assistant'}
+          >
+            <span
+              className="material-symbols-outlined text-[28px]"
+              style={{ fontVariationSettings: "'FILL' 1" }}
+            >
+              smart_toy
+            </span>
+          </button>
+        </div>
         <SmartSearchBar
           language={language}
           disabled={isSearching}
           onSubmit={handleSearch}
         />
       </div>
+
+      <AgentChat
+        isOpen={isChatOpen}
+        language={language}
+        onClose={() => setIsChatOpen(false)}
+        onNavigate={handleAgentNavigate}
+      />
 
       {/* Bottom Navigation */}
       <nav className="fixed bottom-0 left-0 w-full z-50 bg-white border-t-2 border-slate-200 flex justify-center items-center px-4 h-[100px] shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
@@ -258,6 +294,7 @@ export default function AdaptiveLiteMode({ onToggleMode, onOpenDashboard }: Adap
             </span>
           </button>
           <div className="w-[100px]" />
+
           <button
             onClick={onOpenDashboard}
             className="flex flex-col items-center gap-1 text-slate-400 active:text-primary transition-colors"
