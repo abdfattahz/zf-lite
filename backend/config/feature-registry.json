@@ -1,0 +1,33 @@
+{
+  "intentToFeature": {
+    "parking_payment": "parking",
+    "food_order": "food_order",
+    "transit": "transit",
+    "wallet_topup": "topup",
+    "healthcare": "healthcare",
+    "support_help": "transfer"
+  },
+  "features": [
+    { "id": "transfer", "basePriority": 100 },
+    { "id": "cashflow", "basePriority": 100 },
+    { "id": "pay", "basePriority": 50 },
+    { "id": "add_money", "basePriority": 50 },
+    { "id": "parking", "basePriority": 0 },
+    { "id": "food_order", "basePriority": 0 },
+    { "id": "transit", "basePriority": 0 },
+    { "id": "topup", "basePriority": 0 },
+    { "id": "cards", "basePriority": 0 },
+    { "id": "healthcare", "basePriority": 0 },
+    { "id": "rewards", "basePriority": 0 },
+    { "id": "bills", "basePriority": 0 }
+  ],
+  "maxLiteFeatures": 6,
+  "promotionThreshold": 20,
+  "decayHalflifeMs": 30000,
+  "sourceWeights": {
+    "tap_standard": 10,
+    "tap_lite": 15,
+    "intent_match": 8,
+    "search": 8
+  }
+}
