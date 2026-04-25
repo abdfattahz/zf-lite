@@ -24,4 +24,8 @@ skills-lock.json
 .env.*
 *.env
 
+# Backend generated files
+backend/dist/
+backend/node_modules/
+
 docs/
