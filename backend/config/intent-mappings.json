@@ -1,0 +1,78 @@
+{
+  "intents": [
+    {
+      "intent": "parking_payment",
+      "keywords": ["parking", "park", "carpark", "car park", "parkir", "letak kereta"],
+      "suggested_app": "Touch 'n Go",
+      "app_icon": "local_parking",
+      "app_color": "#0055B8",
+      "default_copy": {
+        "en": "Need to pay parking? Use TnG — I'll guide you.",
+        "bm": "Nak bayar parking? Guna TnG — saya bantu."
+      }
+    },
+    {
+      "intent": "food_order",
+      "keywords": ["hungry", "makan", "food", "lapar", "eat", "restaurant", "delivery", "order food", "makanan"],
+      "suggested_app": "GrabFood",
+      "app_icon": "restaurant",
+      "app_color": "#00B14F",
+      "default_copy": {
+        "en": "Want to order food? Let me help you open Grab.",
+        "bm": "Nak pesan makanan? Jom buka Grab."
+      }
+    },
+    {
+      "intent": "transit",
+      "keywords": ["balik", "bas", "komuter", "LRT", "train", "MRT", "transit", "bus", "kereta api", "pengangkutan"],
+      "suggested_app": "Touch 'n Go Transit",
+      "app_icon": "train",
+      "app_color": "#0055B8",
+      "default_copy": {
+        "en": "Taking the train? Top up TnG first.",
+        "bm": "Nak naik kereta api? Topup TnG dulu."
+      }
+    },
+    {
+      "intent": "wallet_topup",
+      "keywords": ["reload", "balance", "duit habis", "top up", "topup", "tambah", "baki", "reload duit", "add money"],
+      "suggested_app": "TnG eWallet",
+      "app_icon": "account_balance_wallet",
+      "app_color": "#0055B8",
+      "default_copy": {
+        "en": "Your TnG might be low. Top up now?",
+        "bm": "Baki TnG mungkin rendah. Topup sekarang?"
+      }
+    },
+    {
+      "intent": "healthcare",
+      "keywords": ["doctor", "klinik", "ubat", "clinic", "hospital", "sakit", "medicine", "doktor", "farmasi", "pharmacy"],
+      "suggested_app": "MySejahtera / GrabHealth",
+      "app_icon": "local_hospital",
+      "app_color": "#E91E63",
+      "default_copy": {
+        "en": "Need a clinic? I can help you find one nearby.",
+        "bm": "Nak cari klinik? Saya boleh bantu cari yang dekat."
+      }
+    },
+    {
+      "intent": "support_help",
+      "keywords": ["help", "tolong", "bantuan", "support", "stuck", "tak tahu", "confused", "problem"],
+      "suggested_app": "TnG Help Centre",
+      "app_icon": "help",
+      "app_color": "#FF9800",
+      "default_copy": {
+        "en": "Need help? I can guide you to support.",
+        "bm": "Perlukan bantuan? Saya boleh bantu."
+      }
+    }
+  ],
+  "fallback": {
+    "intent": "other",
+    "suggested_app": null,
+    "default_copy": {
+      "en": "I'm not sure what you need. Can you try telling me again?",
+      "bm": "Saya tak pasti apa yang anda perlukan. Cuba beritahu saya sekali lagi?"
+    }
+  }
+}
